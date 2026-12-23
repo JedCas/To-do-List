@@ -12,8 +12,8 @@ function createTask(title, description){
 
     const newTask = document.createElement("button");
     newTask.className = "task";
-    newTask.textContent = "New Task";
-    newTask.dataset.description = "";
+    newTask.textContent = title;
+    newTask.dataset.description = description;
     newTask.addEventListener("click",() => selectTask(newTask));
 
     const deleteButton = document.createElement("button");
@@ -25,12 +25,20 @@ function createTask(title, description){
     taskRow.append(newTask, deleteButton);
     taskBar.appendChild(taskRow);
     selectTask(newTask);
+    return newTask;
 }
+
+addButton.addEventListener("click", () => {
+    const newTask = createTask("New Task", "");
+    selectTask(newTask);
+    saveTasks();
+});
 
 taskTitle.addEventListener("input", () => {
     if (selectedTask) {
         selectedTask.textContent = taskTitle.textContent;
     }
+    saveTasks();
 });
 
 taskDescription.addEventListener("input", () => {
@@ -40,6 +48,7 @@ taskDescription.addEventListener("input", () => {
    if (selectedTask){
        selectedTask.dataset.description = taskDescription.innerText;
    }
+   saveTasks();
 });
 
 function selectTask(task){
@@ -57,9 +66,27 @@ function selectTask(task){
 
 function deleteTask(taskRow, task) {
     taskRow.remove();
-
+    saveTasks();
     if (selectedTask === task){
         taskTitle.textContent = "Select a task";
         taskDescription.textContent = "";
     }
 }
+
+function saveTasks() {
+    const tasks = [];
+    document.querySelectorAll(".task").forEach((task) => {
+        tasks.push({
+            title: task.textContent,
+            description: task.dataset.description
+        })
+    })
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function loadTasks(){
+    const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    tasks.forEach((task) => createTask(task.title, task.description));
+}
+
+loadTasks();
