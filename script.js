@@ -6,15 +6,26 @@ const taskDescription = document.querySelector(".taskDescription");
 
 let selectedTask = null;
 
-addButton.addEventListener("click", () => {
+function createTask(title, description){
+    const taskRow = document.createElement("div");
+    taskRow.className = "taskRow";
+
     const newTask = document.createElement("button");
     newTask.className = "task";
-    taskBar.appendChild(newTask);
     newTask.textContent = "New Task";
     newTask.dataset.description = "";
+    newTask.addEventListener("click",() => selectTask(newTask));
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "deleteButton";
+    deleteButton.ariaLabel = "Delete Task";
+    deleteButton.innerHTML = '<img src="trash.svg" width="16" alt="x">'
+    deleteButton.addEventListener("click", () => deleteTask(taskRow, newTask));
+
+    taskRow.append(newTask, deleteButton);
+    taskBar.appendChild(taskRow);
     selectTask(newTask);
-    newTask.addEventListener("click",() => selectTask(newTask))
-});
+}
 
 taskTitle.addEventListener("input", () => {
     if (selectedTask) {
@@ -44,23 +55,11 @@ function selectTask(task){
 }
 
 
-function removeTask(array, taskToRemove) {
-    let newArr = [];
-    array.forEach((task) => {
-       if (!task.includes(taskToRemove)){
-           newArr.push(task)
-       }
-    });
-    return newArr;
-}
+function deleteTask(taskRow, task) {
+    taskRow.remove();
 
-function addTask(array, task){
-    array.push(task);
-}
-
-class Task {
-    constructor(taskTitle, taskID) {
-        this._taskTitle = taskTitle;
-        this._taskID = taskID;
+    if (selectedTask === task){
+        taskTitle.textContent = "Select a task";
+        taskDescription.textContent = "";
     }
 }
