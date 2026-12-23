@@ -9,15 +9,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
 </head>
 <body>
-<div id="main">
+<div class="main" id="main">
     <aside id="sidebar">
         <h2>To-do-list</h2>
-        <button>+ New Task</button>
+        <div class="taskBar" id="taskBar">
+        </div>
+        <button id="taskButton">+ New Task</button>
     </aside>
     <main id="taskDetails">
-        <h1>Today</h1>
-        <div id="taskBar"></div>
-        <p class="text"></p>
+        <h1 class="taskTitle" contenteditable="plaintext-only">Select a task</h1>
+        <p class="taskDescription" contenteditable="plaintext-only" data-placeholder="Describe this task">
+        </p>
     </main>
 </div>
 <script src="script.js"></script>
