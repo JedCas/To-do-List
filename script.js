@@ -6,29 +6,52 @@ const taskDescription = document.querySelector(".taskDescription");
 
 let selectedTask = null;
 
-function createTask(title, description){
+function createTask(title, description, done = false){
+    /*Function Creates a task and all of its properties*/
+
+    /*Creates the task row where the clickable task is*/
     const taskRow = document.createElement("div");
     taskRow.className = "taskRow";
 
+
+    /*Creates the actual task button with its title and description from dataset*/
     const newTask = document.createElement("button");
     newTask.className = "task";
     newTask.textContent = title;
     newTask.dataset.description = description;
     newTask.addEventListener("click",() => selectTask(newTask));
 
+    /*Creates the checkable box */
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.ariaLabel = "Mark as done";
+    checkbox.checked = done;
+    newTask.classList.toggle("done",done);
+
+    checkbox.addEventListener("change", () => {
+        newTask.classList.toggle("done", checkbox.checked);
+        saveTasks();
+    })
+
+    /*Creates the delete button and Icon*/
     const deleteButton = document.createElement("button");
     deleteButton.className = "deleteButton";
     deleteButton.ariaLabel = "Delete Task";
     deleteButton.innerHTML = '<img src="trash.svg" width="16" alt="x">'
     deleteButton.addEventListener("click", () => deleteTask(taskRow, newTask));
 
+
+    /*Finalls appends the task to the taskRow and returns the taskRow*/
     taskRow.append(newTask, deleteButton);
     taskBar.appendChild(taskRow);
     selectTask(newTask);
     return newTask;
 }
 
+
 addButton.addEventListener("click", () => {
+    /*This function listens for click on the "New Task" button and
+      calls on createTask then appends the taskRow*/
     const newTask = createTask("New Task", "");
     selectTask(newTask);
     saveTasks();
