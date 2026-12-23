@@ -24,6 +24,7 @@ function createTask(title, description, done = false){
     /*Creates the checkable box */
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
+    checkbox.className = "taskCheck";
     checkbox.ariaLabel = "Mark as done";
     checkbox.checked = done;
     newTask.classList.toggle("done",done);
@@ -41,8 +42,8 @@ function createTask(title, description, done = false){
     deleteButton.addEventListener("click", () => deleteTask(taskRow, newTask));
 
 
-    /*Finalls appends the task to the taskRow and returns the taskRow*/
-    taskRow.append(newTask, deleteButton);
+    /*Finally appends the task to the taskRow and returns the taskRow*/
+    taskRow.append(checkbox, newTask, deleteButton);
     taskBar.appendChild(taskRow);
     selectTask(newTask);
     return newTask;
@@ -101,7 +102,8 @@ function saveTasks() {
     document.querySelectorAll(".task").forEach((task) => {
         tasks.push({
             title: task.textContent,
-            description: task.dataset.description
+            description: task.dataset.description,
+            done: task.classList.contains("done")
         })
     })
     localStorage.setItem("tasks", JSON.stringify(tasks));
@@ -109,7 +111,7 @@ function saveTasks() {
 
 function loadTasks(){
     const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-    tasks.forEach((task) => createTask(task.title, task.description));
+    tasks.forEach((task) => createTask(task.title, task.description, task.done));
 }
 
 loadTasks();
