@@ -60,7 +60,7 @@ addButton.addEventListener("click", () => {
 
 taskTitle.addEventListener("input", () => {
     if (selectedTask) {
-        selectedTask.textContent = taskTitle.textContent;
+        selectedTask.textContent = taskTitle.textContent || "Untitled";
     }
     saveTasks();
 });

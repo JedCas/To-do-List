@@ -74,9 +74,10 @@ h2 {
 .taskBar {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     gap: 12px;
+    overflow-y: auto;
+    min-height: 0;
 }
 .taskRow {
     display: flex;
